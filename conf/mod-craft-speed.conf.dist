@@ -5,37 +5,37 @@
 [worldserver]
 
 ########################################
-# Crafting speed by profession
+# Profession speed
 ########################################
 #
 #    CraftSpeed.Enable
-#        Description: Changes the cast time of the crafting spells.
+#        Description: Changes the cast time of the profession spells
+#                     (crafting and gathering).
 #                     `.reload config` applies a change without a restart.
 #        Default:     1 - Enabled
-#                     0 - Disabled: every craft keeps its normal cast time
+#                     0 - Disabled: every spell keeps its normal cast time
 #
 
 CraftSpeed.Enable = 1
 
 #
 #    CraftSpeed.Default
-#        Description: Cast time multiplier of the professions left at -1 below.
+#        Description: Cast time multiplier of the groups left at -1 below.
 #                     1 = normal, 0.5 = twice as fast, 0.25 = four times as
 #                     fast, 0 = instant, 2 = twice as slow.
 #        Range:       0 to 10
-#        Default:     0.25
+#        Default:     0.5
 #
 
-CraftSpeed.Default = 0.25
+CraftSpeed.Default = 0.5
 
 #
 #    CraftSpeed.Alchemy, CraftSpeed.Blacksmithing, CraftSpeed.Enchanting,
 #    CraftSpeed.Engineering, CraftSpeed.Inscription, CraftSpeed.Jewelcrafting,
 #    CraftSpeed.Leatherworking, CraftSpeed.Tailoring, CraftSpeed.Smelting,
 #    CraftSpeed.Cooking, CraftSpeed.FirstAid
-#        Description: Cast time multiplier of each profession, as above.
-#                     Smelting is the crafting part of Mining; gathering,
-#                     disenchanting, prospecting and milling are not changed.
+#        Description: Cast time multiplier of the crafts of each profession,
+#                     as above. Smelting is the crafting part of Mining.
 #        Range:       0 to 10, or -1 to use CraftSpeed.Default
 #        Default:     -1
 #
@@ -53,9 +53,27 @@ CraftSpeed.Cooking        = -1
 CraftSpeed.FirstAid       = -1
 
 #
+#    CraftSpeed.Herbalism, CraftSpeed.Mining, CraftSpeed.Skinning,
+#    CraftSpeed.Disenchant, CraftSpeed.Prospecting, CraftSpeed.Milling
+#        Description: Cast time multiplier of the gathering spells, as above:
+#                     Herb Gathering, Mining (from a node), Skinning,
+#                     Disenchant, Prospecting and Milling. Fishing and Pick
+#                     Lock are never changed.
+#        Range:       0 to 10, or -1 to use CraftSpeed.Default
+#        Default:     -1
+#
+
+CraftSpeed.Herbalism   = -1
+CraftSpeed.Mining      = -1
+CraftSpeed.Skinning    = -1
+CraftSpeed.Disenchant  = -1
+CraftSpeed.Prospecting = -1
+CraftSpeed.Milling     = -1
+
+#
 #    CraftSpeed.MinCastTime
-#        Description: Shortest cast time a craft may be brought down to, in
-#                     milliseconds. A craft already shorter keeps its own.
+#        Description: Shortest cast time a spell may be brought down to, in
+#                     milliseconds. A spell already shorter keeps its own.
 #        Default:     0 - no floor
 #
 
